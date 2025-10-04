@@ -1,0 +1,81 @@
+﻿@code {
+    internal static List<List<bool>> GetNextFrame(List<List<bool>> graph)
+    {
+        List<List<bool>> newgraph = new(graph.Count);
+
+        for(int i =0; i< graph.Count; ++i)
+        {
+            var line = new List<bool>(graph[i].Count);
+
+            for(int j =0; j< graph[i].Count; ++j)
+            {
+                int aliveneighbors = AliveNeighbours(i, j, graph);
+
+                line.Add(IsAlive(graph[i][j], aliveneighbors));
+
+            }
+            newgraph.Add(line);
+        }
+
+        return newgraph;
+    }
+
+    private static int AliveNeighbours(int i, int j, List<List<bool>> graph)
+    {
+        int count = 0;
+
+        if(i>0)
+        {
+            if (graph[i - 1][j]) count++;
+
+            if(j>0)
+            {
+                if (graph[i - 1][j - 1]) count++;
+            }
+
+            if(j< graph[i].Count -1)
+            {
+                if (graph[i - 1][j + 1]) count++;
+            }
+
+        }
+
+        if (i < graph.Count -1)
+        {
+            if (graph[i+1][j]) count++;
+
+            if (j > 0)
+            {
+                if (graph[i + 1][j - 1]) count++;
+            }
+
+            if (j < graph[i].Count - 1)
+            {
+                if (graph[i + 1][j + 1]) count++;
+            }
+
+        }
+
+        if(j>0)
+        {
+            if (graph[i][j - 1]) count++;
+        }
+
+        if (j < graph[i].Count - 1)
+        {
+            if (graph[i][j + 1]) count++;
+        }
+
+        return count;
+    }
+
+    private static bool IsAlive(bool cell, int count)
+    {
+        if(cell)
+        {
+            return count == 2 || count == 3;
+        }
+
+        return count == 3;
+    }
+}

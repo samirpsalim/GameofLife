@@ -1,0 +1,17 @@
+﻿@code {
+    public static string ConvertGrid(List<List<bool>> graph)
+    {
+        Func <List<bool>,string>ConvertLine = 
+        (line) => new string(line.Select(cell => cell ? '■' : ' ').ToArray());
+
+        return string.Join('\n', graph.Select(ConvertLine));
+    }
+
+    internal static Dimensions GetDimensions()
+    {
+        return new Dimensions(Console.WindowHeight, 
+            Console.WindowWidth);
+    }
+
+    internal record Dimensions(int height, int width);
+}

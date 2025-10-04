@@ -1,0 +1,26 @@
+﻿@code {
+
+    public static async Task Main(string[] args)
+    {
+        var dimensions = ViewCalculator.GetDimensions();
+
+        Console.BackgroundColor = ConsoleColor.DarkRed;
+        Console.ForegroundColor = ConsoleColor.Green;
+
+        Dictionary<string,bool> SeenGraphs = new();
+
+        List<List<bool>> graph = Seeder.GetInitialGrid(dimensions);
+        string rep = ViewCalculator.ConvertGrid(graph);
+        do
+        {
+            Console.Clear();
+            Console.Write(rep);
+            SeenGraphs[rep] = true;
+            graph = FrameRefresher.GetNextFrame(graph);
+            rep = ViewCalculator.ConvertGrid(graph);
+            await Task.Delay(100);
+        } while (!SeenGraphs.ContainsKey(rep));
+        Console.ResetColor();
+    }
+
+}

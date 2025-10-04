@@ -1,0 +1,24 @@
+﻿@code {
+
+    private static readonly Random rand = new Random();
+
+    internal static List<List<bool>> GetInitialGrid(ViewCalculator.
+        Dimensions dimensions)
+    {
+        var grid = new List<List<bool>>(dimensions.height-2);
+
+        for(int i=0; i<dimensions.height; ++i)
+        {
+            var line = new List<bool>(dimensions.width);
+
+            for(int j=0; j<dimensions.width; ++j)
+            {
+                line.Add( rand.Next(2) == 0);
+            }
+
+            grid.Add(line);
+        }
+        return grid;
+    }
+
+}
